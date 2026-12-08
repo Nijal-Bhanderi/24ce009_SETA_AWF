@@ -1,0 +1,55 @@
+
+### CUSTOMER LOGIN
+POST http://localhost:5000/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@test.com",
+  "password": "customer123"
+}
+
+### Get all hubs
+GET http://localhost:5000/api/v1/hubs
+
+
+
+
+### Book a parcel
+POST http://localhost:5000/api/v1/parcels
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTdkMWVlMzM2ZjY2OWUzZjA5OGYxNSIsInJvbGUiOiJjdXN0b21lciIsImlhdCI6MTc5NjcyNDAyNywiZXhwIjoxNzk2NzI3NjI3fQ.NkR2mkWbNl5CBpdgSd6v7IuR7FPCefU_10TeMnOfbLQ
+
+{
+  "originHubId": "6b17cb2f2a4d0588fc82ab0c",
+  "destinationCity": "Surat",
+  "weightKg": 2,
+  "serviceType": "express"
+}
+
+
+### Get my parcels
+GET http://localhost:5000/api/v1/parcels/my
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTdkMWVlMzM2ZjY2OWUzZjA5OGYxNSIsInJvbGUiOiJjdXN0b21lciIsImlhdCI6MTc5NjcyNDAyNywiZXhwIjoxNzk2NzI3NjI3fQ.NkR2mkWbNl5CBpdgSd6v7IuR7FPCefU_10TeMnOfbLQ
+
+
+### Cancel my parcel
+PATCH http://localhost:5000/api/v1/parcels/6b17d6b3336f669e3f098f3a/cancel
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTdkMWVlMzM2ZjY2OWUzZjA5OGYxNSIsInJvbGUiOiJjdXN0b21lciIsImlhdCI6MTc5NjcyNDAyNywiZXhwIjoxNzk2NzI3NjI3fQ.NkR2mkWbNl5CBpdgSd6v7IuR7FPCefU_10TeMnOfbLQ
+
+
+### Test booking from non-operational hub
+POST http://localhost:5000/api/v1/parcels
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTdkMWVlMzM2ZjY2OWUzZjA5OGYxNSIsInJvbGUiOiJjdXN0b21lciIsImlhdCI6MTc5NjcyNDAyNywiZXhwIjoxNzk2NzI3NjI3fQ.NkR2mkWbNl5CBpdgSd6v7IuR7FPCefU_10TeMnOfbLQ
+
+{
+  "originHubId": "6b17cb2f2a4d0588fc82ab0e",
+  "destinationCity": "Surat",
+  "weightKg": 2,
+  "serviceType": "express"
+}
+
+
+### Get hubs - Cache test
+GET http://localhost:5000/api/v1/hubs
+
